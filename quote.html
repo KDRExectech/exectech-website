@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a quote | Exectech, Alice Springs</title>
+<meta name="description" content="Request a quote for electrical or data cabling work from Exectech (PDPL IT Pty Ltd) in Alice Springs.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="index.html">Exec<span>tech</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="quote.html" aria-current="page">Request a quote</a>
+      <a href="work-orders.html">Property managers</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<section class="hero small"><div class="wrap"><h1>Request a quote</h1><p>Tell us about the job and we'll get back to you.</p></div></section>
+<main>
+  <div class="wrap">
+    <p class="note">When you press <strong>Create email</strong>, your own email app opens with these details filled in. Add any photos of the job to that email, then send it. Nothing is sent or stored by this website.</p>
+    <form id="quote" class="form">
+      <label>Your name <input name="name" data-label="Name" required autocomplete="name"></label>
+      <label>Phone <input name="phone" type="tel" data-label="Phone" required autocomplete="tel"></label>
+      <label>Email <input name="email" type="email" data-label="Email" autocomplete="email"></label>
+      <label>Business or organisation (if any) <input name="org" data-label="Business" autocomplete="organization"></label>
+      <label>Job location (address or community) <input name="site" data-label="Job location" required></label>
+      <label>Type of work
+        <select name="type" data-label="Type of work">
+          <option>Electrical</option>
+          <option>Data and communications</option>
+          <option>Audit or report</option>
+          <option>Maintenance or repair</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>What do you need done? <textarea name="details" rows="6" data-label="Details" required></textarea></label>
+      <label>When do you need it? <input name="when" data-label="Timing" placeholder="For example: next week, by end of January"></label>
+      <button class="btn" type="submit">Create email</button>
+      <p id="quote-done" class="note" hidden>Your email app should now be open. Attach your photos there and press send. If nothing opened, email us at <a href="mailto:brendan@exectech.com.au">brendan@exectech.com.au</a> or call <a href="tel:+61457155787">0457 155 787</a>.</p>
+    </form>
+  </div>
+</main>
+<script>
+function sendForm(formId, subjectFn){
+  var f = document.getElementById(formId);
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    var lines = [];
+    Array.prototype.forEach.call(f.querySelectorAll('[data-label]'), function(el){
+      var v = (el.value || '').trim();
+      if (v) lines.push(el.getAttribute('data-label') + ': ' + v);
+    });
+    lines.push('');
+    lines.push('(Photos: please attach them to this email before sending.)');
+    var url = 'mailto:brendan@exectech.com.au'
+      + '?subject=' + encodeURIComponent(subjectFn(f))
+      + '&body=' + encodeURIComponent(lines.join('\n'));
+    window.location.href = url;
+    document.getElementById(formId + '-done').hidden = false;
+  });
+}
+</script>
+<script>sendForm('quote', function(f){ return 'Quote request: ' + f.type.value + ' - ' + f.site.value; });</script>
+<footer>
+  <div class="wrap">
+    <p><strong>PDPL IT Pty Ltd</strong>, trading as Exectech and KDR Electrical &middot; ABN 83 154 858 438 &middot; NT electrical contractor licence C2903</p>
+    <p><a href="tel:+61457155787">0457 155 787</a> &middot; <a href="mailto:brendan@exectech.com.au">brendan@exectech.com.au</a> &middot; Alice Springs NT 0870 &middot; <a href="privacy.html">Privacy policy</a></p>
+    <p>&copy; 2026 PDPL IT Pty Ltd</p>
+  </div>
+</footer>
+</body>
+</html>
